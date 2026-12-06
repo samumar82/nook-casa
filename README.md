@@ -1,26 +1,26 @@
 # Nook Casa · Home Assistant e-ink dashboard
 
-**Versione 0.10.1 · Interfaccia orizzontale, sola visualizzazione.**
+**Versione 0.11.0 · Interfaccia orizzontale leggibile, sola visualizzazione.**
 
 Nook Casa trasforma un Barnes & Noble Nook Simple Touch BNRV300 (Wi-Fi, Android 2.1, 600 × 800) in un pannello informativo collegato a Home Assistant. La versione 0.10.0 utilizza una **dashboard orizzontale 800 × 600** con sole informazioni: il touch non è necessario.
 
-![Anteprima aggiornata Nook Casa 0.10.1](docs/images/mockup-landscape-v0101.png)
+![Anteprima del renderer reale Nook Casa 0.11.0](docs/images/mockup-v011.png)
 
-*Mockup 800 × 600 rigenerato dal renderer Pillow della 0.10.1 con valori dimostrativi, senza dati personali. [Dettagli](docs/MOCKUP.md).*
+*Mockup generato dal renderer Pillow con dati dimostrativi, non informazioni reali: la notizia principale e gli altri titoli sono solo esempi nell'anteprima. Sul dispositivo vengono usati i dati veri delle integrazioni.*
 
 ## Cosa mostra
 
-- Data con iniziale maiuscola, santo del giorno e `LDP gg/mm hh:mm` nell'angolo superiore destro.
-- Due prossimi appuntamenti del calendario personale, con riquadro ampliato e AQI della stessa larghezza.
+- Data e santo grandi a tutta larghezza, senza logo o separatore inferiore; `LDP gg/mm hh:mm` nell'angolo destro.
+- Fino a sei impegni dal calendario personale, raggruppati per giorno nella colonna sinistra.
 - Previsioni meteo di oggi e dei tre giorni successivi, AQI e livello allergeni su due righe (senza località).
 - Produzione fotovoltaica, consumo di casa e prelievo dalla rete (kWh di oggi).
 - Batteria casa con percentuale SOC e **kWh caricati/scaricati oggi**; percentuale XPENG e autonomia residua in km affiancate, se il sensore è valido.
 - Stato operativo PDC, temperatura ACS, Holiday Mode e ciclo forzato ACS, tutti **senza pulsanti**.
-- Rifiuti: materiale e data con font più grandi, senza la scritta «Prossimo ritiro».
+- Rifiuti: materiale e data, senza il sottotitolo «Prossimo ritiro».
 - Percentuale della batteria Nook.
-- Una sezione notizie senza intestazione, con priorità alle allerte locali di Protezione Civile e agli scioperi pertinenti, poi Ultimora. L'allerta verde non viene rappresentata come emergenza.
+- Sezione **Ultime notizie** con intestazione compatta, titolo principale e fino a tre aggiornamenti autentici di Ultimora; gli scioperi pertinenti possono comparire. **Nessuna allerta Protezione Civile** nella schermata.
 
-Il pannello è ottimizzato per e-ink in scala di grigi; le icone sono disegnate con Pillow e non dipendono da font speciali o servizi di immagini.
+Il pannello è ottimizzato per e-ink in scala di grigi; non visualizza più batteria del Nook, stato PDC o allerte Protezione Civile. I dati sottostanti restano disponibili per funzioni interne. Le icone sono disegnate con Pillow. Non vengono mostrate foto associate a titoli non verificati.
 
 ## Compatibilità
 
@@ -64,4 +64,8 @@ La porta 8099 è pensata per una rete locale attendibile. HTTP non cifra la chia
 
 MIT; attribuzioni, provenienza del client e avvisi di terze parti in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Progetto indipendente da Barnes & Noble, TRMNL, Home Assistant, Mitsubishi Electric e XPENG.
 
-> **Installazione esistente:** la 0.10.0 locale già funzionante non viene modificata da questa pubblicazione GitHub. La 0.10.1 è un aggiornamento pubblico distinto; prima di installarla in Home Assistant, conservare un backup della versione personalizzata.
+> **Installazione esistente:** la 0.10.0 locale già funzionante non viene modificata da questa pubblicazione GitHub. La 0.11.0 è un aggiornamento pubblico distinto; prima di installarla in Home Assistant, conservare un backup della versione personalizzata.
+
+## Installazione su Nook Casa 0.10.x già funzionante
+
+[Procedura protetta con backup e rollback](docs/INSTALLATION.md#aggiornamento-locale-da-010x-a-0110). Lo script `scripts/install_nook_v011.py` aggiunge il renderer senza modificare opzioni e API; conserva il verso di rotazione già impostato per il display. L'APK non viene aggiornato. **Non copiare su un dispositivo funzionante il `server.py` pubblico sostituendo quello personalizzato.**
