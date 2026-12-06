@@ -1,4 +1,4 @@
-# Configurazione · Nook Casa 0.10.1
+# Configurazione · Nook Casa 0.11.0
 
 Le impostazioni si gestiscono dalle opzioni dell'add-on Home Assistant. I nomi predefiniti sono esempi: sostituiscili con le entità della tua installazione.
 
@@ -47,3 +47,7 @@ Europe/Rome: 15 minuti durante il giorno (07:00–20:30), 2 ore di notte. Un cic
 Non salvare l'API key nelle screenshot o nei file pubblici. Usare la porta 8099 solo in LAN fidata. I nomi dei calendari e delle entità locali non vanno incorporati in screenshot con appuntamenti privati.
 
 La modalità 0.10.0 è **sola visualizzazione**: non sono disegnati pulsanti touch. La compatibilità server può mantenere endpoint di comando legacy, già protetti da autenticazione; per eliminarli occorre una modifica API separata.
+
+## Layout 0.11.0
+
+Il renderer mostra **fino a sei** appuntamenti dal calendario configurato. La temperatura meteo corrente proviene dagli attributi della stessa entità `weather_entity`, se disponibili; in caso contrario viene usata la previsione del giorno. I titoli aggiuntivi delle notizie sono ricavati dagli stessi post pubblici Ultimora già letti dal server, senza ulteriori servizi. Le allerte DPC e il livello della batteria del Nook possono restare raccolti dai componenti precedenti ma non vengono disegnati. La pagina non espone nuovi controlli touch.

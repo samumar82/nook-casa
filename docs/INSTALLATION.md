@@ -1,4 +1,4 @@
-# Installazione · Nook Casa 0.10.0
+# Installazione · Nook Casa 0.11.0
 
 ## Hardware
 
@@ -43,3 +43,9 @@ La porta 8099 deve restare in rete locale attendibile; l'HTTP legacy non cifra l
 Se la dashboard non appare: controlla `ha apps info local_nook_casa`, i log e la risposta `/health`. Se le scritte sono ruotate male, verifica l'orientamento fisico del Nook. Se appare `— km`, controlla l'unità e il nome del sensore di autonomia.
 
 Vedi anche [Configurazione](CONFIGURATION.md) e [Mockup](MOCKUP.md).
+
+## Aggiornamento locale da 0.10.x a 0.11.0
+
+La precedente installazione può contenere personalizzazioni non presenti nel server pubblico. **Non sostituire direttamente** il suo file `server.py`. Scaricare `scripts/install_nook_v011.py` e `nook_casa/renderer_v011.py` dallo **stesso commit** e conservarli nella stessa cartella temporanea. Validare hash SHA256 e `python3 install_nook_v011.py --check`, poi eseguire `--apply`. La procedura crea e verifica un backup completo in `/config/nook_casa_backups`, preserva la rotazione 90° o -90° già usata e aggiorna solo `server.py` e `config.yaml` locali. Non riavvia l'add-on. A seguire, ricaricare il catalogo Supervisor e usare `ha apps update local_nook_casa`. Verificare che il Nook riceva e mostri correttamente la nuova immagine al successivo contatto.
+
+Per tornare indietro usare lo stesso script con `--rollback`, poi ricaricare il catalogo e riattivare l'add-on. Nessun altro add-on viene modificato. La nuova schermata non ha bisogno di reinstallare l'APK Android.

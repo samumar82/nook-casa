@@ -1,3 +1,15 @@
+# 0.11.0 — 6 dicembre 2026
+
+- Nuovo layout effettivo 800×600, ottimizzato per l'e-ink da 6 pollici: agenda ampia a sinistra, pannelli meteo/AQI/allergeni/energia/XPENG/rifiuti a destra e notizie leggibili su tutta la fascia inferiore.
+- Data e santo ingranditi, titolo «Nook Casa» e separatore sotto il santo rimossi.
+- Eliminati dalla pagina batteria Nook, stato PDC e allerte Protezione Civile; nessuna modifica alle rispettive integrazioni Home Assistant.
+- Calendario esteso fino a 6 eventi, temperatura meteo corrente da HA se disponibile, nessuna nuova interrogazione delle entità.
+- Notizie: intestazione più compatta, fino a quattro post autentici da Ultimora (e un eventuale sciopero pertinente), senza fotografie o titoli inventati.
+- XPENG con SOC e chilometri affiancati; batteria di casa con carica/scarica giornaliera in kWh.
+- Installer locale con verifica SHA256, backup, rollback e conservazione della rotazione già scelta sul dispositivo.
+
+---
+
 # 0.10.1 — 17 novembre 2026
 
 - Sincronizzate le rifiniture del layout già adottate nell'installazione locale: testo interno +1 px senza ispessimento, santo +2 px, agenda più larga e allergeni con stato su seconda riga (senza località), AQI della stessa larghezza.
